@@ -71,7 +71,7 @@ Le tout devra :
 
 ### Liste des IPs des VMs de tests
 
-*(Liste à compléter)*
+*XXX.XXX.XXX.XXX*
 
 ### Accès SSH aux VMs
 ```bash
