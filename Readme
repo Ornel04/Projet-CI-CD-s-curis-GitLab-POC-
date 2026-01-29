@@ -1,0 +1,31 @@
+Cas d'étude:
+Un client potentiel cherche à optimiser la livraison de ces applications. Vous choisissez de vous associer à l'un de vos collègues pour lui faire lui proposer une preuve de concept montrant les possibilités offertes par l'approche continue dans le cadre de livraison de ces applications.
+
+Cahier des charges exprimé par votre client, à réaliser par binômes:
+Construire un POC de pipeline CI/CD comprenant:
+
+  - des étapes build, test, delivery, deploy à minima (d'autres additionelles si vous le jugez pertinent)
+
+  - l'étape de test devra permettre le téléchargment d'un rapport d'éxécution des tests
+
+  - l'étape de delivery devra faire une release avec un tag de version uniquement sur la branche principale, ainsi qu'une livraison d'un package ou d'un container avec un tag mentionnant le nom de la branche et du commit sur toutes les autres branches.
+
+  - l'étape deploy doit permettre le déploiement sur une machine cible de la branche principale uniquement, ce déploiement ne devra pas fuiter d'informations sensibles récupérables par quelqu'un qui viendrait cloner le dépot de code.
+
+  - une étape d'audit sécuritaire continue de l'application ou de sa cible d'hébergement devra être faite (via sonar, trivy, openscap ou autres). Pour l'utilisation de sonar, vous pouvez utiliser le sonar disponible sur http://172.XXX.XXX.XXX:9000/sonar , l'utilisateur générique à utiliser est "xxx" et son mot de passe est "xxx" 
+
+  - la gestion continue de la cible de déploiement pourra se faire via un pipeline (éventuellement d'un autre dépôt de code) via un processus combinant terraform pour le cycle de vie de la machine et ansible pour la configuration de l'OS pret à recevoir l'application.
+
+Le tout devra :
+
+  - être documenté via un README explicite et concis dans chaque dépôt
+
+  - pouvoir être adapté avec peu d'efforts pour plusieurs environnements (staging et production par exemple)
+
+  - être globalement cohérent
+
+  - contenir une courte page de présentation "commerciale" pour convaincre votre client que cette solution est pertinente (1 page max expliquant les points forts de votre proposition).
+
+Le ou les dépots permettant la gestion de cette preuve de concept doivent être remis sous forme d'archive zip ci dessous. L'archive contenant l'ensemble des remises sera nommée avec les noms des associés (nom1-nom2). Il pourra être utile de rajouter dans cette archive un fichier décrivant quel dépôt fait quoi, comment ce POC fonctionne et si des prérequis sont à prendre en compte avant utilisation.
+
+Liste des IPs des VMs de tests: (vous pouvez avec la clé ssh qui vous sera envoyée, vous connecter avec le user "xxx" (ssh -i <chemin de la cle ssh>, l'utilisateur étudiant permettra de passer root via sudo -s avec le mot de passe "xxx" , vous pourrez ensuite au choix crééer un autre utilisateur pour le déploiement si vous le jugez neccéssaire ou utiiser celui-ci)
